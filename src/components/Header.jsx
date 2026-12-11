@@ -32,9 +32,14 @@ export default function Header() {
                 My use cases
               </NavLink>
               {isManager && (
-                <NavLink to="/review" className={navClass}>
-                  Review
-                </NavLink>
+                <>
+                  <NavLink to="/review" className={navClass}>
+                    Review
+                  </NavLink>
+                  <NavLink to="/dashboard" className={navClass}>
+                    Dashboard
+                  </NavLink>
+                </>
               )}
             </nav>
           )}

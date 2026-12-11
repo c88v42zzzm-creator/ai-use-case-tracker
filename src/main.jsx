@@ -8,6 +8,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 import PublicOnlyRoute from './components/PublicOnlyRoute.jsx'
 import ManagerRoute from './components/ManagerRoute.jsx'
 import Review from './pages/Review.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')).render(
 
               <Route element={<ManagerRoute />}>
                 <Route path="review" element={<Review />} />
+                <Route path="dashboard" element={<Dashboard />} />
               </Route>
             </Route>
 
