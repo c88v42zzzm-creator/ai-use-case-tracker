@@ -25,9 +25,20 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 .
 ├── src/
 │   ├── components/      # zaednički UI komponenti
-│   ├── pages/           # ekrani (lista, forma, detali, dashboard)
+│   │   ├── Header.jsx          # naslov + Log out (koga si najaven)
+│   │   ├── Footer.jsx          # futer so link do GitHub
+│   │   ├── ProtectedRoute.jsx  # bez najava → /login
+│   │   ├── PublicOnlyRoute.jsx # najaven korisnik → /my-use-cases
+│   │   └── RootRedirect.jsx    # "/" → /my-use-cases ili /login
+│   ├── pages/           # ekrani
+│   │   ├── Login.jsx           # /login (so demo menadžer)
+│   │   ├── Signup.jsx          # /signup
+│   │   └── MyUseCases.jsx      # /my-use-cases
 │   ├── lib/             # supabase klient i pomošni funkcii
-│   ├── App.jsx          # zaedničkiot izgled (futer + Outlet)
+│   │   ├── supabase.js         # klient (samo anon kluč)
+│   │   ├── AuthContext.jsx     # sesija i useAuth()
+│   │   └── authErrors.js       # greški od najava na angliski
+│   ├── App.jsx          # zaedničkiot izgled (Header + Outlet + Footer)
 │   ├── index.css        # @import "tailwindcss"
 │   └── main.jsx         # ruti (react-router)
 ├── supabase/

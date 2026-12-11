@@ -1,18 +1,37 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
+import { AuthProvider } from './lib/AuthContext.jsx'
 import App from './App.jsx'
-import Home from './pages/Home.jsx'
+import RootRedirect from './components/RootRedirect.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import PublicOnlyRoute from './components/PublicOnlyRoute.jsx'
+import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import MyUseCases from './pages/MyUseCases.jsx'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route element={<App />}>
-          <Route index element={<Home />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<App />}>
+            <Route index element={<RootRedirect />} />
+
+            <Route element={<PublicOnlyRoute />}>
+              <Route path="login" element={<Login />} />
+              <Route path="signup" element={<Signup />} />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="my-use-cases" element={<MyUseCases />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   </StrictMode>,
 )
