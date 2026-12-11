@@ -9,6 +9,8 @@ import PublicOnlyRoute from './components/PublicOnlyRoute.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
+import NewUseCase from './pages/NewUseCase.jsx'
+import EditUseCase from './pages/EditUseCase.jsx'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
@@ -26,6 +28,8 @@ createRoot(document.getElementById('root')).render(
 
             <Route element={<ProtectedRoute />}>
               <Route path="my-use-cases" element={<MyUseCases />} />
+              <Route path="my-use-cases/new" element={<NewUseCase />} />
+              <Route path="my-use-cases/:id/edit" element={<EditUseCase />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

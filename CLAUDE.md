@@ -29,15 +29,21 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 │   │   ├── Footer.jsx          # futer so link do GitHub
 │   │   ├── ProtectedRoute.jsx  # bez najava → /login
 │   │   ├── PublicOnlyRoute.jsx # najaven korisnik → /my-use-cases
-│   │   └── RootRedirect.jsx    # "/" → /my-use-cases ili /login
+│   │   ├── RootRedirect.jsx    # "/" → /my-use-cases ili /login
+│   │   ├── UseCaseForm.jsx     # zaednička forma (New i Edit), bez status/manager_comment
+│   │   └── StatusBadge.jsx     # obojena oznaka za status
 │   ├── pages/           # ekrani
 │   │   ├── Login.jsx           # /login (so demo menadžer)
 │   │   ├── Signup.jsx          # /signup
-│   │   └── MyUseCases.jsx      # /my-use-cases
+│   │   ├── MyUseCases.jsx      # /my-use-cases (lista na moi, Edit/Delete)
+│   │   ├── NewUseCase.jsx      # /my-use-cases/new
+│   │   └── EditUseCase.jsx     # /my-use-cases/:id/edit
 │   ├── lib/             # supabase klient i pomošni funkcii
 │   │   ├── supabase.js         # klient (samo anon kluč)
 │   │   ├── AuthContext.jsx     # sesija i useAuth()
-│   │   └── authErrors.js       # greški od najava na angliski
+│   │   ├── authErrors.js       # greški od najava na angliski
+│   │   ├── useCases.js         # čitanje/pišuvanje use_cases i departments
+│   │   └── useCaseErrors.js    # greški za use cases na angliski
 │   ├── App.jsx          # zaedničkiot izgled (Header + Outlet + Footer)
 │   ├── index.css        # @import "tailwindcss"
 │   └── main.jsx         # ruti (react-router)
