@@ -25,25 +25,29 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 .
 ├── src/
 │   ├── components/      # zaednički UI komponenti
-│   │   ├── Header.jsx          # naslov + Log out (koga si najaven)
+│   │   ├── Header.jsx          # naslov, linkovi (Review samo za menadžer), Log out
 │   │   ├── Footer.jsx          # futer so link do GitHub
 │   │   ├── ProtectedRoute.jsx  # bez najava → /login
+│   │   ├── ManagerRoute.jsx    # ne-menadžer → /my-use-cases (samo prikaz, ne zaštita)
 │   │   ├── PublicOnlyRoute.jsx # najaven korisnik → /my-use-cases
 │   │   ├── RootRedirect.jsx    # "/" → /my-use-cases ili /login
 │   │   ├── UseCaseForm.jsx     # zaednička forma (New i Edit), bez status/manager_comment
-│   │   └── StatusBadge.jsx     # obojena oznaka za status
+│   │   ├── StatusBadge.jsx     # obojena oznaka za status
+│   │   └── ReviewCard.jsx      # use case + status/komentar za menadžer
 │   ├── pages/           # ekrani
 │   │   ├── Login.jsx           # /login (so demo menadžer)
 │   │   ├── Signup.jsx          # /signup
 │   │   ├── MyUseCases.jsx      # /my-use-cases (lista na moi, Edit/Delete)
 │   │   ├── NewUseCase.jsx      # /my-use-cases/new
-│   │   └── EditUseCase.jsx     # /my-use-cases/:id/edit
+│   │   ├── EditUseCase.jsx     # /my-use-cases/:id/edit
+│   │   └── Review.jsx          # /review (samo menadžer): site use cases, filteri
 │   ├── lib/             # supabase klient i pomošni funkcii
 │   │   ├── supabase.js         # klient (samo anon kluč)
-│   │   ├── AuthContext.jsx     # sesija i useAuth()
+│   │   ├── AuthContext.jsx     # sesija, uloga (isManager) i useAuth()
 │   │   ├── authErrors.js       # greški od najava na angliski
 │   │   ├── useCases.js         # čitanje/pišuvanje use_cases i departments
-│   │   └── useCaseErrors.js    # greški za use cases na angliski
+│   │   ├── useCaseErrors.js    # greški za use cases na angliski
+│   │   └── review.js           # menadžer: site use cases, zapišuvanje status/komentar
 │   ├── App.jsx          # zaedničkiot izgled (Header + Outlet + Footer)
 │   ├── index.css        # @import "tailwindcss"
 │   └── main.jsx         # ruti (react-router)

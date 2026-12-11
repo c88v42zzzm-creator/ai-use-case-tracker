@@ -6,6 +6,8 @@ import App from './App.jsx'
 import RootRedirect from './components/RootRedirect.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import PublicOnlyRoute from './components/PublicOnlyRoute.jsx'
+import ManagerRoute from './components/ManagerRoute.jsx'
+import Review from './pages/Review.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
@@ -30,6 +32,10 @@ createRoot(document.getElementById('root')).render(
               <Route path="my-use-cases" element={<MyUseCases />} />
               <Route path="my-use-cases/new" element={<NewUseCase />} />
               <Route path="my-use-cases/:id/edit" element={<EditUseCase />} />
+
+              <Route element={<ManagerRoute />}>
+                <Route path="review" element={<Review />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

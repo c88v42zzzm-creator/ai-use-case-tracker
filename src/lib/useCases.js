@@ -1,6 +1,7 @@
 import { supabase } from './supabase.js'
 
 export const AI_TOOLS = ['ChatGPT', 'Claude', 'Copilot', 'Gemini', 'Other']
+export const STATUSES = ['Idea', 'Testing', 'In use', 'Rejected']
 
 // Returned when a row does not exist or is not the user's own.
 const NOT_FOUND = { code: 'NOT_FOUND' }
