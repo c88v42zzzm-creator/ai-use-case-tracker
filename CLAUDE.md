@@ -55,7 +55,8 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 │   ├── index.css        # @import "tailwindcss"
 │   └── main.jsx         # ruti (react-router)
 ├── supabase/
-│   └── migrations/      # SQL za tabeli, RLS i trigeri
+│   ├── migrations/      # SQL za tabeli, RLS i trigeri
+│   └── seed.sql         # primeri podatoci (se pušta ednaš vo SQL editor)
 ├── public/
 │   └── _redirects       # /* /index.html 200 (Netlify)
 ├── .env.example         # iminja na promenlivi, bez vrednosti
