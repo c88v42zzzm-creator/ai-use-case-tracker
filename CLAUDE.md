@@ -4,7 +4,7 @@ Vrabotenite zapišuvaat kako koristat AI na rabota (alatka, oddel, kolku časa n
 
 ## Stack
 
-- Frontend: Vite + React + Tailwind
+- Frontend: Vite + React (JavaScript) + Tailwind 4 + react-router
 - Baza i najava: Supabase (`supabase-js`)
 - Hosting: Netlify, se objavuva avtomatski od `main`
 
@@ -27,8 +27,9 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 │   ├── components/      # zaednički UI komponenti
 │   ├── pages/           # ekrani (lista, forma, detali, dashboard)
 │   ├── lib/             # supabase klient i pomošni funkcii
-│   ├── App.jsx
-│   └── main.jsx
+│   ├── App.jsx          # zaedničkiot izgled (futer + Outlet)
+│   ├── index.css        # @import "tailwindcss"
+│   └── main.jsx         # ruti (react-router)
 ├── supabase/
 │   └── migrations/      # SQL za tabeli, RLS i trigeri
 ├── public/
@@ -36,9 +37,10 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 ├── .env.example         # iminja na promenlivi, bez vrednosti
 ├── index.html
 ├── package.json
-├── tailwind.config.js
-└── vite.config.js
+└── vite.config.js       # react + @tailwindcss/vite plugin
 ```
+
+Tailwind 4 se vklučuva preku Vite plugin (`@tailwindcss/vite`), bez `tailwind.config.js`.
 
 ## Lokalno startuvanje
 
