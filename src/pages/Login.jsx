@@ -27,7 +27,8 @@ export default function Login() {
 
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-2xl font-bold">Log in</h1>
+      <h1 className="mb-2 text-2xl font-bold">Log in</h1>
+      <p className="mb-6 text-sm text-gray-600">Track how AI saves time at work.</p>
 
       <div className="mb-6 rounded border border-blue-200 bg-blue-50 p-3 text-sm">
         <p className="font-semibold">Demo manager account</p>
