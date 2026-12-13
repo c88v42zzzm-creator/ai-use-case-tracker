@@ -15,7 +15,7 @@ Ulogi: `employee` i `manager`.
 
 Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri):
 - `status` može da bide samo: `Idea`, `Testing`, `In use` ili `Rejected`. Nov zapis sekogaš počnuva so `Idea`.
-- `ai_tool` može da bide samo: `ChatGPT`, `Claude`, `Copilot`, `Gemini` ili `Other`.
+- `ai_tool` može da bide samo: `ChatGPT`, `Claude`, `Copilot`, `Gemini`, `Perplexity` ili `Other`.
 - Sekoj nov korisnik e `employee`. `manager` se postavuva račno vo Supabase.
 - Vraboten ne smee da gi menuva `status`, `manager_comment` i svojata uloga.
 
