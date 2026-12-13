@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import StatCard from '../components/StatCard.jsx'
 import {
+  getAverageHoursInUse,
   getHoursSavedByDepartment,
   getHoursSavedInUse,
   getUseCasesPerStatus,
@@ -60,6 +61,7 @@ export default function Dashboard() {
   const perStatus = useCardData(getUseCasesPerStatus)
   const perDepartment = useCardData(getHoursSavedByDepartment)
   const perTool = useCardData(getUseCasesPerTool)
+  const average = useCardData(getAverageHoursInUse)
 
   return (
     <div>
@@ -93,6 +95,13 @@ export default function Dashboard() {
           loading={perTool.loading}
           error={perTool.error}
           description="Use cases per AI tool, from most to least used."
+        />
+        <StatCard
+          title="Average hours per In use case"
+          value={average.loading || average.error ? null : (average.data ?? 'No data yet')}
+          loading={average.loading}
+          error={average.error}
+          description="Average hours saved per week for one use case, counting only use cases with status In use."
         />
       </div>
     </div>
