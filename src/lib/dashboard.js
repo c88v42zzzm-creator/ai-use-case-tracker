@@ -56,6 +56,20 @@ export async function getHoursSavedInUse() {
   return { data: round2(total), error: null }
 }
 
+// Card 5: average hours saved per week for one use case, only use cases with status In use.
+// Total hours divided by the number of In use use cases, both from the same rows.
+// With no In use use cases there is no average, so data is null (not 0).
+export async function getAverageHoursInUse() {
+  const { data, error } = await fetchAllRows(() =>
+    supabase.from('use_cases').select('id, hours_saved_per_week').eq('status', IN_USE),
+  )
+  if (error) return { data: null, error }
+  if (data.length === 0) return { data: null, error: null }
+
+  const total = data.reduce((sum, row) => sum + Number(row.hours_saved_per_week), 0)
+  return { data: round2(total / data.length), error: null }
+}
+
 // Card 2: number of use cases per status (all statuses, including those with 0).
 export async function getUseCasesPerStatus() {
   const results = await Promise.all(STATUSES.map((status) => countWhere('status', status)))

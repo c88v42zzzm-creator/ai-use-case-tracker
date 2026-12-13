@@ -42,7 +42,7 @@ Pravila za podatocite (se sproveduvaat vo bazata, so constraints, RLS i trigeri)
 │   │   ├── NewUseCase.jsx      # /my-use-cases/new
 │   │   ├── EditUseCase.jsx     # /my-use-cases/:id/edit
 │   │   ├── Review.jsx          # /review (samo menadžer): site use cases, filteri
-│   │   └── Dashboard.jsx       # /dashboard (samo menadžer): 4 kartički so brojki
+│   │   └── Dashboard.jsx       # /dashboard (samo menadžer): 5 kartički so brojki
 │   ├── lib/             # supabase klient i pomošni funkcii
 │   │   ├── supabase.js         # klient (samo anon kluč)
 │   │   ├── AuthContext.jsx     # sesija, uloga (isManager) i useAuth()
